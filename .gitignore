@@ -1,0 +1,14 @@
+# Private design notes and local proof material
+/docs/cloud-proof.md
+/docs/reporting-design.md
+/trial/
+/.private/
+/clients/
+/practice/
+/workspaces/
+/reports/
+/evidence/
+.env
+.env.*
+.DS_Store
+node_modules/
