@@ -6,11 +6,12 @@ A planned toolkit for consultants who prepare client reports through Dot. The fi
 
 The consultant checks a linked PDF, asks for corrections and approves each version. A fresh task can then retrieve the saved report and show where a figure came from.
 
-**Status** · Planning. There is no installable release yet.
+**Status** · Practice setup is available for development. The reporting workflow is still planned.
 
 - [Read the delivery plan](docs/plan.md)
 - [Follow the first release](https://github.com/Holovkat/custom-reporting/issues/1)
-- [Start with practice setup](https://github.com/Holovkat/custom-reporting/issues/2)
+- [Set up a practice or reopen a client](docs/practice-setup.md)
+- [Read the Dot skill](skills/practice-setup/SKILL.md)
 
 ## Keeping client records private
 

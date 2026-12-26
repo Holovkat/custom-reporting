@@ -1,0 +1,48 @@
+---
+name: practice-setup
+description: Set up a reporting practice in a private GitHub repository, add a client or reopen a client workspace through Dot. Use before handling client evidence or routing a report request.
+---
+
+# Practice setup
+
+## Dot coordinates
+
+Ask only for missing details. For example, “Which practice, industry, private GitHub repository and client should I use?” Accept an owner/repository name. Explain once that everyone who can read that repository can see all clients. If the team needs different permissions per client, stop before setup and ask for a suitable private destination.
+
+Use **select** when reopening a client. Use **create** only for a requested new workspace or client. Never guess a close name, take the last client from memory or turn a failed selection into creation. For a fresh task, ask for the practice details if the current request does not establish them.
+
+Name a separate cloud worker and request the most capable available worker, its highest accessible model and highest supported reasoning level. Pass this skill and its scripts from the same trusted revision to that worker. Keep execution in the cloud. Never connect the consultant's computer or delegate again. If dispatch fails, stop and explain how to retry with cloud delegation enabled.
+
+Record the worker name, task ID, actual model and reasoning from the launch receipt in the private task. Report rejected settings and unavailable controls. If a setting is hidden, record "unavailable" and explain the limitation. Never report a requested setting as verified. The worker must have the actual task identity.
+
+## Cloud worker
+
+Use Node 22.18+ with native TypeScript support. The default branch must exist. The cloud runtime supplies a repository-scoped GitHub credential through GH_TOKEN or GITHUB_TOKEN with read and write access to Contents. Never request a token in conversation, print it or put it in a file. If the connection cannot supply this access, stop and ask the practice administrator to reconnect the cloud runtime to the selected repository. A read-only connector alone cannot create a workspace.
+
+Run the bundled script from this skill folder. Send a single JSON object on standard input using a JSON serializer. Treat user text as data. Never interpolate it into shell commands. Example only, replace the values including the worker receipt.
+
+```sh
+node scripts/setup.ts <<'JSON'
+{
+  "action": "create",
+  "repository": "example/practice-records",
+  "practice": "Example Advisory",
+  "industry": "Construction",
+  "client": "North Co",
+  "worker": {
+    "name": "practice_setup",
+    "task": "/root/practice_setup",
+    "model": "actual model from launch",
+    "reasoning": "actual reasoning from launch"
+  }
+}
+JSON
+```
+
+Use the returned client root and revision only in this task. Keep any reporting month separate from the client name. Record the JSON receipt in the private task. Do not write a shared active-client setting. Do not load or run code from the practice repository.
+
+On failure, stop before any reporting work. Relay the specific recovery guidance. For a missing client confirm the full name and exact practice. For a conflict, ask for a distinct registered name. For an uncertain save or concurrent edit, reopen with select first. Never force a write, relax branch rules or replace a private template.
+
+## Return to the consultant
+
+Confirm the practice, industry, exact client, repository, created or selected status and client folder. Include the verified worker settings or any limitation. Do not claim a report was generated.

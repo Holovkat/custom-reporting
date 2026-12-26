@@ -1,6 +1,6 @@
 # First release · Monthly client reviews
 
-[Track the release](https://github.com/Holovkat/custom-reporting/issues/1) · Planning only
+[Track the release](https://github.com/Holovkat/custom-reporting/issues/1) · In development
 
 A consultant attaches a profit and loss statement and a balance sheet to Dot and names the client and month. The result is a single branded PDF that the consultant can check, approve and retrieve later, even in a new task.
 
@@ -33,6 +33,8 @@ flowchart TD
 ## Work and acceptance criteria
 
 ### [R1 · Cloud setup and client selection](https://github.com/Holovkat/custom-reporting/issues/2)
+
+[Setup and recovery guide](practice-setup.md) · [Cloud skill and TypeScript tools](../skills/practice-setup/)
 
 A consultant can start in Dot without a connected personal computer. Setup asks for the practice, industry, private GitHub repository and client. One trusted practice team shares a private repository. Every client has separate evidence, template and report folders. Public updates must preserve private customisations.
 
