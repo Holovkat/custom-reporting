@@ -10,13 +10,15 @@ export const request: Request = {
 
 // Model GitHub's branch, tree and blobs in memory. No live workspace writes.
 export function fixture() {
+  const binary = new Map<string,Buffer>()
   const files = new Map<string, string>()
   const modes = new Map<string, string>()
   const state = {
     visibility: 'PRIVATE', permission: 'WRITE', truncated: false, stale: false,
     head: 'initial', writes: 0, reads: 0, files, modes, changedAfterSave: false,
   }
-  function add(path: string, contents: string) {
+  function add(path: string, value: string | Uint8Array) {
+    const contents=Buffer.from(value).toString(); binary.set(path,Buffer.from(value))
     const parts = path.split('/')
     for (let n = 1; n < parts.length; n++) modes.set(parts.slice(0, n).join('/'), '040000')
     modes.set(path, '100644')
@@ -31,7 +33,7 @@ export function fixture() {
       assert.equal(input.branch.id, 'branch')
       if (state.stale || input.expectedHeadOid !== state.head) return Response.json({ errors: [{}] })
       for (const { path, contents } of input.fileChanges.additions)
-        add(path, Buffer.from(contents, 'base64').toString())
+        add(path, Buffer.from(contents, 'base64'))
       state.head = 'commit-' + state.writes
       const oid = state.head
       if (state.changedAfterSave) state.head = 'newer-commit'
@@ -51,7 +53,7 @@ export function fixture() {
     const sha = path.split('/').at(-1)!
     const file = Buffer.from(sha, 'hex').toString()
     return Response.json({ sha, encoding: 'base64',
-      content: Buffer.from(files.get(file)!).toString('base64') })
+      content: binary.get(file)!.toString('base64') })
   })
   return { state, store, add, run: (change: Partial<Request> = {}) => setup({ ...request, ...change }, store) }
 }

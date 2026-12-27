@@ -53,17 +53,18 @@ export function github(token: string, send = fetch): Store {
         paths.set(entry.path, entry.mode)
         if (entry.mode === '100644') blobs.set(entry.path, entry)
       }
-      async function readText(path: string) {
+      async function readBytes(path: string, limit = 16 * 1024 * 1024) {
         if (!paths.has(path)) return undefined
         const entry = blobs.get(path)
-        if (!entry || entry.size > 1024 * 1024)
-          throw new Error('Check the workspace file. It must be a regular file under 1 MiB.')
+        if (!entry || entry.size > limit)
+          throw new Error('Check the workspace file. It must be a regular file within the supported size.')
         const blob = await api(base + 'blobs/' + entry.sha)
         if (blob.sha !== entry.sha || blob.encoding !== 'base64') throw new Error(reconnect)
-        return Buffer.from(blob.content, 'base64').toString('utf8')
+        return Buffer.from(blob.content, 'base64')
       }
+      const readText = async (path:string) => (await readBytes(path, 1024*1024))?.toString('utf8')
       const profile = await readText('practice.json')
-      return { repositoryId: repo.id, branchId: branch.id, head: branch.target.oid, paths, profile, readText }
+      return { repositoryId: repo.id, branchId: branch.id, head: branch.target.oid, paths, profile, readText, readBytes }
     },
 
     async commit(snapshot, files, headline = 'Set up reporting workspace') {

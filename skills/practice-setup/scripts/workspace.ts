@@ -13,12 +13,13 @@ export type Snapshot = {
   head: string
   paths: Map<string, string> // Git path -> file mode
   profile?: string
+  readBytes(path:string): Promise<Uint8Array | undefined>
   readText(path: string): Promise<string | undefined>
 }
 
 export type Store = {
   read(repository: string): Promise<Snapshot>
-  commit(snapshot: Snapshot, files: Record<string, string>, headline?: string): Promise<string>
+  commit(snapshot: Snapshot, files: Record<string, string | Uint8Array>, headline?: string): Promise<string>
 }
 
 const invalid = 'Use a clear name without path separators, control characters or trailing dots.'
