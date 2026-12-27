@@ -1,0 +1,22 @@
+{
+  "name": "custom-reporting",
+  "version": "0.1.0",
+  "description": "Guided monthly financial reviews from labelled exports, with linked PDFs and private version recovery.",
+  "skills": "./skills/",
+  "author": {
+    "name": "Holovkat"
+  },
+  "interface": {
+    "displayName": "Custom Reporting",
+    "developerName": "Holovkat",
+    "shortDescription": "A guided monthly client review",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Set up my practice and walk me through my first monthly report."
+    ]
+  }
+}

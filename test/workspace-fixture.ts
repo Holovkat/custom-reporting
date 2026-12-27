@@ -9,7 +9,7 @@ export const request: Request = {
 }
 
 // Model GitHub's branch, tree and blobs in memory. No live workspace writes.
-export function fixture() {
+export function fixture(access:'read'|'write'='write') {
   const binary = new Map<string,Buffer>()
   const files = new Map<string, string>()
   const modes = new Map<string, string>()
@@ -54,6 +54,7 @@ export function fixture() {
     const file = Buffer.from(sha, 'hex').toString()
     return Response.json({ sha, encoding: 'base64',
       content: binary.get(file)!.toString('base64') })
-  })
-  return { state, store, add, run: (change: Partial<Request> = {}) => setup({ ...request, ...change }, store) }
+  },access)
+  const exportSnapshot=()=>({head:state.head,files:Object.fromEntries([...binary.entries()].map(([p,b])=>[p,b.toString('base64')]))})
+  return { state, store, add, exportSnapshot, run: (change: Partial<Request> = {}) => setup({ ...request, ...change }, store) }
 }

@@ -1,16 +1,12 @@
 import type { Store, Request } from '../../practice-setup/scripts/workspace.ts'
 import { selectClient } from '../../practice-setup/scripts/workspace.ts'
 import { readCurrent } from '../../report-evidence/scripts/prior.ts'
-import { sha256, ratio, periodOK, previousPeriod, type Figure, type Attachment } from '../../report-evidence/scripts/evidence.ts'
+import { sha256, compareFigure, periodOK, previousPeriod, type Figure, type Attachment } from '../../report-evidence/scripts/evidence.ts'
 import { json, prepare, retrieve, type Prepare } from '../../report-archive/scripts/archive.ts'
 import type { Brand } from '../../client-report/scripts/pdf.ts'
 
 export type Offer={id:string;client:string;period:string;currentVersion:string;currentPdfHash:string;correctedPeriod:string;correctedVersion:string;correctedPdfHash:string;
-  changes:{figure:string;oldPrior:string;newPrior:string;oldGrowth:Figure;newGrowth:Figure}[]}
-function changeGrowth(current:Figure,previous:Figure){
-  const val=current.amount===null||previous.amount===null?null:(BigInt(current.amount)-BigInt(previous.amount)).toString()
-  return ratio({kind:'cents',formula:'current - prior',amount:val,refs:[...current.refs,...previous.refs]},previous,'(current - prior) / prior')
-}
+  changes:{figure:string;oldPrior:string;newPrior:string;oldGrowth:Figure;newGrowth:Figure;oldDelta:Figure;newDelta:Figure}[]}
 // No write or draft creation. A correction that is still a draft is deliberately invisible here.
 export async function impacts(workspace:Request,store:Store,correctedPeriod:string):Promise<Offer[]>{
   const {request,snapshot,root}=await selectClient(workspace,store),scope={client:request.client,period:correctedPeriod}
@@ -32,7 +28,8 @@ export async function impacts(workspace:Request,store:Store,correctedPeriod:stri
       const original=prior.review.figures[key],revised=latest.review.figures[key],now=current.review.figures[key]
       if(original?.amount!==item.previous.amount)throw Error('Stored comparison disagrees with its immutable source.')
       if(!original||!now||!revised||revised.amount===null||original.amount===null||revised.amount===original.amount)continue
-      changes.push({figure:key,oldPrior:original.amount,newPrior:revised.amount,oldGrowth:item.growth,newGrowth:changeGrowth(now,revised)})
+      const updated=compareFigure(now,revised)
+      changes.push({figure:key,oldPrior:original.amount,newPrior:revised.amount,oldGrowth:item.growth,newGrowth:updated.growth,oldDelta:item.delta??compareFigure(now,original).delta,newDelta:updated.delta})
     }
     if(changes.length){const data={client:scope.client,period:match[1],currentVersion:current.cur.version,currentPdfHash:current.manifest.files['report.pdf'],correctedPeriod,
       correctedVersion:latest.cur.version,correctedPdfHash:latest.manifest.files['report.pdf'],changes}

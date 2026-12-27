@@ -12,7 +12,7 @@ type Blob=Uint8Array
 const ascii=(s:string)=>Buffer.from(s,'utf8')
 export const json=(v:unknown)=>Buffer.from(JSON.stringify(v,null,2)+'\n')
 const codeRoot=new URL('../../../',import.meta.url)
-const toolPaths={'practice-setup':['github','workspace','setup'],'report-templates':['attachments','definitions','preview','run','templates'],'report-evidence':['evidence','prior'],'client-report':['pdf'],'report-archive':['archive','run','reproduce']}
+const toolPaths={'practice-setup':['github','workspace','setup','connector-store','store-cli'],'report-templates':['attachments','definitions','preview','run','templates'],'report-evidence':['evidence','prior'],'client-report':['pdf'],'report-archive':['archive','run','reproduce']}
 // Archive only the installed distribution's reusable runtime (not the checkout, credentials, or task files).
 function provenance(){
   const tools:Record<string,Blob>={}
@@ -37,7 +37,7 @@ function templateSample(r:Review){
     const n=Number(f.amount);if(!Number.isSafeInteger(n))throw Error('Template preview exceeds supported minor-unit range.')
     values[key]=n
   }
-  return {client:r.client,period:r.period,values}
+  return {client:r.client,period:r.period,currency:r.currency,values}
 }
 function intent(input:Prepare) {
   const src=(f:Attachment)=>({name:f.name,hash:sha256(f.bytes),sheet:f.sheet,map:f.map,expenseSign:f.expenseSign})
@@ -46,7 +46,7 @@ function intent(input:Prepare) {
 }
 function notes(r:Review){
   return {policy:'No inferred causes. Monthly activity and closing balances are separate.',observations:[
-    ...['netMargin','directCostShare','operatingGrossShare','cashShare','receivablesShare'].filter(k=>r.figures[k]?.amount!==null).map(k=>({figure:k,value:r.figures[k].amount,formula:r.figures[k].formula})),
+    ...['netMargin','grossMargin','directCostShare','operatingGrossShare','expensesRevenueShare','cashShare','receivablesShare','liabilitiesShare','equityShare'].filter(k=>r.figures[k]?.amount!==null).map(k=>({figure:k,value:r.figures[k].amount,formula:r.figures[k].formula})),
     ...(r.comparison?[{comparison:r.comparison.source,fields:Object.keys(r.comparison.figures)}]:[])],gaps:r.gaps}
 }
 async function build(input:Prepare,store:Store,mode:'draft'|'issue-copy'){

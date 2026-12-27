@@ -2,17 +2,20 @@ import { readFileSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { parseArgs } from 'node:util'
-import { github } from '../../practice-setup/scripts/github.ts'
+import { openStore,readback,storageOptions } from '../../practice-setup/scripts/store-cli.ts'
 import { issue,prepare,retrieve, type Prepare } from './archive.ts'
 import { type Attachment, sha256 } from '../../report-evidence/scripts/evidence.ts'
 
 const stop=(message:string):never=>{throw Error(message)}
 async function main() {
-  const [action,...args]=process.argv.slice(2),{values}=parseArgs({args,options:{pnl:{type:'string'},balance:{type:'string'},output:{type:'string'}}})
-  if(!['draft','issue-preview','archive','retrieve'].includes(action))stop('Choose draft, issue-preview, archive or retrieve.')
+  const {values,positionals}=parseArgs({allowPositionals:true,options:{pnl:{type:'string'},balance:{type:'string'},output:{type:'string'},...storageOptions}})
+  const verified=await readback(values)
+  if(verified)return verified
+  const [action]=positionals
+  if(positionals.length!==1||!['draft','issue-preview','archive','retrieve'].includes(action))stop('Choose draft, issue-preview, archive or retrieve.')
   const data=JSON.parse(readFileSync(0,'utf8'))
-  const auth=process.env.GH_TOKEN||process.env.GITHUB_TOKEN||''
-  const store=github(auth,fetch,action==='retrieve'?'read':'write')
+  const runtime=openStore(values,action==='archive'?'write':'read','archive',action==='retrieve'?'read':'write')
+  const {store}=runtime
   function deliver(bytes:Uint8Array,label:string,hash:string){
     const folder=mkdtempSync(join(values.output||tmpdir(),'custom-report-'))
     const file=join(folder,label+'.pdf');writeFileSync(file,bytes,{flag:'wx',mode:0o600})
@@ -32,6 +35,8 @@ async function main() {
   const input:Prepare={workspace:data.workspace,selection:data.selection,pnl:attach('pnl'),balance:attach('balance'),edit:data.edit,correctionOf:data.correctionOf,referencePdfSha256:data.referencePdfSha256}
   if(action==='archive'){
     const r=await issue(input,store,data.consent)
+    const planned=runtime.pending()
+    if(planned)return {...planned,version:r.manifest.version,path:r.path,sha256:r.pdfHash,approval:r.manifest.approval}
     return {status:r.status,revision:r.revision,version:r.manifest.version,path:r.path,file:deliver(r.pdf,'issued',r.pdfHash),sha256:r.pdfHash,approval:r.manifest.approval}
   }
   const r=await prepare(input,store,action==='draft'?'draft':'issue-copy')

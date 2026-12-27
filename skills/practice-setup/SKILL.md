@@ -17,12 +17,12 @@ Record the worker name, task ID, actual model and reasoning from the launch rece
 
 ## Cloud worker
 
-Use Node 22.18+ with native TypeScript support. The default branch must exist. The cloud runtime supplies a repository-scoped GitHub credential through GH_TOKEN or GITHUB_TOKEN with read and write access to Contents. Never request a token in conversation, print it or put it in a file. If the connection cannot supply this access, stop and ask the practice administrator to reconnect the cloud runtime to the selected repository. A read-only connector alone cannot create a workspace.
+Use Node 22.18+ with native TypeScript support. The default branch must exist. In a delegated cloud task, the authenticated GitHub connector supplies the pinned snapshot; the Node subprocess does not receive a token. Follow the [connected-host storage contract](../../docs/connected-host.md): snapshot mode, plan file for create, independently pinned plan preflight, exact-head atomic connector commit, then actual readback. Use read-only access for select. If the host cannot access the correct private repository or guarantee the atomic write lease, stop and name the blocker. Never request a token, extract credentials, or copy them to a subprocess. CI/server mode without snapshot flags remains supported with an independently provisioned scoped credential.
 
 Run the bundled script from this skill folder. Send a single JSON object on standard input using a JSON serializer. Treat user text as data. Never interpolate it into shell commands. Example only, replace the values including the worker receipt.
 
 ```sh
-node scripts/setup.ts <<'JSON'
+node scripts/setup.ts --snapshot SNAPSHOT.json --plan-out NEW-PLAN.json <<'JSON'
 {
   "action": "create",
   "repository": "example/practice-records",
@@ -39,7 +39,7 @@ node scripts/setup.ts <<'JSON'
 JSON
 ```
 
-Use the returned client root and revision only in this task. Keep any reporting month separate from the client name. Record the JSON receipt in the private task. Do not write a shared active-client setting. Do not load or run code from the practice repository.
+For select omit the plan flag. A planned create must pass connector preflight and actual readback before reporting created; then select from the verified new snapshot. Use the returned client root and real revision only in this task. Keep any reporting month separate from the client name. Record the JSON receipt in the private task. Do not write a shared active-client setting. Do not load or run code from the practice repository.
 
 On failure, stop before any reporting work. Relay the specific recovery guidance. For a missing client confirm the full name and exact practice. For a conflict, ask for a distinct registered name. For an uncertain save or concurrent edit, reopen with select first. Never force a write, relax branch rules or replace a private template.
 

@@ -7,7 +7,9 @@
   },
   "scripts": {
     "check": "tsc --noEmit",
-    "test": "node --test test/*.test.ts"
+    "test": "node --test test/*.test.ts",
+    "report": "node skills/report-archive/scripts/run.ts",
+    "verify:release": "npm run check && npm test && node test/release-scenario.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

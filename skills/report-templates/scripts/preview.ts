@@ -1,5 +1,8 @@
+import { render, type Brand } from '../../client-report/scripts/pdf.ts'
+import { PDFDocument } from 'pdf-lib'
+import { sha256 } from '../../report-evidence/scripts/evidence.ts'
 import type { Options } from './definitions.ts'
-import type { template } from './templates.ts'
+import type { example } from './definitions.ts'
 
 const colours = { teal: '#06675c', navy: '#163762', slate: '#455564' }
 
@@ -12,10 +15,23 @@ function label(key: string) {
     .replace(/^./, initial => initial.toUpperCase())
 }
 
-// Render only trusted metric names and numeric values. No scripts or external assets.
-export function renderPreview(result: Awaited<ReturnType<typeof template>>) {
-  const { pin, preview, scope } = result
+type PreviewInput={pin:{client:string;practice:string;period:string;report:string;revision:string;options:Options};preview:ReturnType<typeof example>;scope:string}
+
+// Monthly previews are the actual linked PDF, never a second approximation in HTML.
+export async function renderPreview({pin,preview,scope}: PreviewInput) {
+  if(pin.report==='monthly'){
+    if(!preview.financial)throw Error('A monthly design requires mapped financial figures.')
+    const {currency,figures,statementGaps}=preview.financial
+    const brand:Brand={practice:pin.practice,client:pin.client,period:pin.period,revision:pin.revision,report:'monthly',options:pin.options}
+    const result=await render({client:pin.client,period:pin.period,currency,figures,gaps:preview.gaps,statementGaps,eligible:false,comparison:null,designSample:true},brand)
+    return {format:'pdf' as const,mediaType:'application/pdf',filename:'DESIGN-PREVIEW.pdf',sha256:sha256(result.bytes),bytes:Buffer.from(result.bytes).toString('base64')}
+  }
+  // A count-based service definition keeps its own trusted generic HTML presentation.
   const { logoPng, palette = 'teal' }: Options = pin.options
+  if(logoPng){
+    try{const pdf=await PDFDocument.create();await pdf.embedPng(Buffer.from(logoPng,'base64'))}
+    catch{throw Error('Choose a readable PNG logo; the image could not be decoded.')}
+  }
   const format = new Intl.NumberFormat('en-AU', { maximumFractionDigits: 2 })
   function metric(field: string) {
     const value = preview.values[field]
@@ -28,7 +44,7 @@ export function renderPreview(result: Awaited<ReturnType<typeof template>>) {
   const details = Object.entries(preview.sections).map(([name, fields]) =>
     `<section><h2>${label(name)}</h2>${fields.map(k =>
       `<p>${label(k)}<b>${metric(k)}</b></p>`).join('')}</section>`).join('')
-  return `<!doctype html><html lang="en"><meta charset="utf-8">
+  const html = `<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
 <title>Template preview</title>
@@ -45,4 +61,5 @@ ${logoPng ? `<img alt="Proposed logo" src="data:image/png;base64,${logoPng}"><br
 <h1>${escape(pin.client)}</h1>
 ${preview.gaps.map(gap => `<aside>${gap}</aside>`).join('')}
 <main>${cards}</main><footer>${details}</footer></body></html>`
+  return {format:'html' as const,mediaType:'text/html',sha256:sha256(html),html}
 }

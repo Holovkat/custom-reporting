@@ -31,7 +31,7 @@ function name(value: unknown): string {
   return value.normalize('NFKC').trim().replace(/\s+/gu, ' ')
 }
 
-function key(value: string): string {
+export function key(value: string): string {
   const id = name(value).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')
   if (!id || /^(con|prn|aux|nul|com\d|lpt\d)$/.test(id) || Buffer.byteLength(id) > 180)
     throw new Error('Choose a more distinctive client name that can be used as a folder.')

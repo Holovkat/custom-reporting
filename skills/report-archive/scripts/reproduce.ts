@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { review, sha256, ratio, type Review, type Figure } from '../../report-evidence/scripts/evidence.ts'
+import { review, sha256, ratio, compareFigure, type Review, type Figure } from '../../report-evidence/scripts/evidence.ts'
 import { render, type Brand } from '../../client-report/scripts/pdf.ts'
 import { type ArchiveManifest } from '../../report-evidence/scripts/prior.ts'
 async function run(){
@@ -17,9 +17,9 @@ async function run(){
   if(JSON.stringify(verified.figures)!==JSON.stringify(saved.figures)||!verified.eligible||!saved.eligible)throw Error('Recalculation differs from stored evidence.')
   if(saved.comparison){
     for(const [k,pair] of Object.entries(saved.comparison.figures)){
-      const a=verified.figures[k],b=pair.previous
-      const delta:Figure={kind:'cents',amount:a.amount===null||b.amount===null?null:String(BigInt(a.amount)-BigInt(b.amount)),refs:[...a.refs,...b.refs],formula:k+' change'}
-      if(JSON.stringify(ratio(delta,b,'(current - prior) / prior'))!==JSON.stringify(pair.growth))throw Error('Stored comparison arithmetic differs: '+k)
+      const a=verified.figures[k],b=pair.previous,calculated=compareFigure(a,b)
+      const growth=pair.delta?calculated.growth:ratio(calculated.delta,b,'(current - prior) / prior')
+      if(JSON.stringify(growth)!==JSON.stringify(pair.growth)||pair.delta&&JSON.stringify(calculated.delta)!==JSON.stringify(pair.delta))throw Error('Stored comparison arithmetic differs: '+k)
     }
     // Original prior-period authority is the pinned approved version in the private repository.
     verified.comparison=saved.comparison

@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
-import { selectClient, type Request, type Store } from '../../practice-setup/scripts/workspace.ts'
+import { selectClient, key, type Request, type Store } from '../../practice-setup/scripts/workspace.ts'
+import { renderPreview } from './preview.ts'
 import { definitions, example, settings, type Options, type Sample } from './definitions.ts'
 
 type Scope = 'practice' | 'industry' | 'client' | 'report'
@@ -47,17 +48,22 @@ export async function template(input: Input, store: Store) {
   const definition = definitions[report]
   const folders = {
     practice: 'templates',
-    industry: 'industries/' + encodeURIComponent(request.industry) + '/templates',
+    industry: 'industries/' + key(request.industry) + '/templates',
     client: root + '/templates',
   }
   const layers: Record<Scope, Options> = { practice: {}, industry: {}, client: {}, report: {} }
   const versions: Record<string, string> = {}
-  let target = ''
+  const legacyIndustry='industries/'+encodeURIComponent(request.industry)+'/templates'
+  let target = '', targetExists=false
   for (const level of ['practice', 'industry', 'client'] as const) {
     const path = folders[level] + '/approved/' + report + '.json'
     if (level === scope) target = path
     checkPath(snapshot.paths, path)
-    const saved = await snapshot.readText(path)
+    let saved = await snapshot.readText(path)
+    if(level===scope)targetExists=saved!==undefined
+    if(level==='industry'&&saved===undefined&&legacyIndustry!==folders.industry){
+      const legacy=legacyIndustry+'/approved/'+report+'.json';checkPath(snapshot.paths,legacy);saved=await snapshot.readText(legacy)
+    }
     if (saved !== undefined) {
       layers[level] = settings(JSON.parse(saved), definition, level === 'client')
       versions[level] = digest(layers[level])
@@ -68,7 +74,10 @@ export async function template(input: Input, store: Store) {
   if (manual && scope !== 'report') {
     const path = folders[scope] + '/' + report + '.json'
     checkPath(snapshot.paths, path)
-    const file = await snapshot.readText(path)
+    let file = await snapshot.readText(path)
+    if(scope==='industry'&&file===undefined&&legacyIndustry!==folders.industry){
+      const legacy=legacyIndustry+'/'+report+'.json';checkPath(snapshot.paths,legacy);file=await snapshot.readText(legacy)
+    }
     if (file === undefined) throw new Error('Place the editable template at ' + path)
     try {
       change = settings(JSON.parse(file), definition, scope === 'client')
@@ -85,20 +94,21 @@ export async function template(input: Input, store: Store) {
     ...layers.client, ...layers.report }
   const preview = example(definition, options, sample)
   const pin = {
-    repository: request.repository, revision: snapshot.head, client: request.client,
+    repository: request.repository, revision: snapshot.head, client: request.client, practice:request.practice,
     period: sample.period, report, definition: digest(definition), versions,
-    options, referencePdfSha256, sample: digest(sample.values),
+    options, referencePdfSha256, sample: digest(sample),
   }
   // Bind consent to the exact proposed layer, even where a narrower setting masks it.
   const proposed = layers[scope]
-  const approval = digest({ pin, scope, proposed, preview })
-  const result = { scope, proposed, preview, pin, approval }
+  const artifact=await renderPreview({pin,preview,scope})
+  const approval = digest({ pin, scope, proposed, preview, rendered:artifact.sha256 })
+  const result = { scope, proposed, preview, pin, approval, artifact }
   if (input.approve === undefined) return { ...result, status: 'preview' }
   if (input.approve !== approval) throw new Error('Preview changed. Review the latest example before approving.')
   if (preview.gaps.length) throw new Error('Resolve the missing or inconsistent evidence before approval.')
   if (scope === 'report') return { ...result, status: 'applied-once' }
   if (change === undefined) throw new Error('Choose an edit before saving.')
-  if (digest(proposed) === versions[scope]) return { ...result, status: 'unchanged' }
+  if (targetExists && digest(proposed) === versions[scope]) return { ...result, status: 'unchanged' }
 
   // Write only this layer. Never promote merged client settings, examples or references.
   const content = JSON.stringify(proposed, null, 2) + '\n'
