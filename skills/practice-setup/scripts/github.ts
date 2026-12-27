@@ -48,27 +48,32 @@ export function github(token: string, send = fetch): Store {
       if (tree.truncated !== false || tree.sha !== branch.target.tree.oid || !Array.isArray(tree.tree))
         throw new Error('Cannot verify the complete folder list. Check the selected repository.')
       const paths = new Map<string, string>()
-      let profile: string | undefined
+      const blobs = new Map<string, { sha: string; size: number }>()
       for (const entry of tree.tree) {
         paths.set(entry.path, entry.mode)
-        if (entry.path !== 'practice.json') continue
-        if (entry.mode !== '100644' || entry.size > 1024 * 1024)
-          throw new Error('Check practice.json. It must be a regular file under 1 MiB.')
+        if (entry.mode === '100644') blobs.set(entry.path, entry)
+      }
+      async function readText(path: string) {
+        if (!paths.has(path)) return undefined
+        const entry = blobs.get(path)
+        if (!entry || entry.size > 1024 * 1024)
+          throw new Error('Check the workspace file. It must be a regular file under 1 MiB.')
         const blob = await api(base + 'blobs/' + entry.sha)
         if (blob.sha !== entry.sha || blob.encoding !== 'base64') throw new Error(reconnect)
-        profile = Buffer.from(blob.content, 'base64').toString('utf8')
+        return Buffer.from(blob.content, 'base64').toString('utf8')
       }
-      return { repositoryId: repo.id, branchId: branch.id, head: branch.target.oid, paths, profile }
+      const profile = await readText('practice.json')
+      return { repositoryId: repo.id, branchId: branch.id, head: branch.target.oid, paths, profile, readText }
     },
 
-    async commit(snapshot, files) {
+    async commit(snapshot, files, headline = 'Set up reporting workspace') {
       const additions = Object.entries(files).map(([path, text]) => ({
         path, contents: Buffer.from(text).toString('base64'),
       }))
       const input = {
         branch: { id: snapshot.branchId },
         expectedHeadOid: snapshot.head,
-        message: { headline: 'Set up reporting workspace' },
+        message: { headline },
         fileChanges: { additions },
       }
       // A stale head fails the entire mutation. Never replay it automatically.

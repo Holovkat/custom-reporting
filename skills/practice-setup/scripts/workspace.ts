@@ -13,11 +13,12 @@ export type Snapshot = {
   head: string
   paths: Map<string, string> // Git path -> file mode
   profile?: string
+  readText(path: string): Promise<string | undefined>
 }
 
 export type Store = {
   read(repository: string): Promise<Snapshot>
-  commit(snapshot: Snapshot, files: Record<string, string>): Promise<string>
+  commit(snapshot: Snapshot, files: Record<string, string>, headline?: string): Promise<string>
 }
 
 const invalid = 'Use a clear name without path separators, control characters or trailing dots.'
@@ -105,6 +106,14 @@ function plan(request: ReturnType<typeof validate>, snapshot: Snapshot) {
     for (const folder of [...(first ? shared : []), ...folders]) files[folder + '/.gitkeep'] = '\n'
   }
   return { client: existing ?? client, root, folders, files }
+}
+
+// Resolve a task against the very same revision used to read its private templates.
+export async function selectClient(input: Request, store: Store) {
+  const request = validate({ ...input, action: 'select' })
+  const snapshot = await store.read(request.repository)
+  const { client, root } = plan(request, snapshot)
+  return { request: { ...request, client }, root, snapshot }
 }
 
 export async function setup(input: Request, store: Store) {
