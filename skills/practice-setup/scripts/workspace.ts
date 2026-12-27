@@ -62,7 +62,7 @@ const mismatch = 'Select the repository for this practice and industry. Check it
 const conflict = 'Ambiguous or conflicting client folder. Check the registered name and choose a distinct client.'
 const unsafe = 'Workspace paths conflict or are missing. Restore the expected folders before retrying.'
 
-function plan(request: ReturnType<typeof validate>, snapshot: Snapshot) {
+function plan(request: Pick<ReturnType<typeof validate>, 'practice'|'industry'|'client'|'action'|'id'>, snapshot: Snapshot) {
   const { practice, industry, client, action, id } = request
   const { paths, repositoryId } = snapshot
   const root = 'clients/' + id
@@ -133,4 +133,10 @@ export async function setup(input: Request, store: Store) {
   }
   const { client, root, folders } = selection
   return { ...request, client, root, folders, revision, status: changed ? 'created' : 'selected' }
+}
+
+// Read-only recovery starts with the exact registered client; no task setup, shared active client or write.
+export function registeredClient(client:string,snapshot:Snapshot){
+  const profile=JSON.parse(snapshot.profile??'null');if(!profile||profile.repositoryId!==snapshot.repositoryId)throw Error('Reconnect the correct private practice workspace.')
+  const value=name(client);return plan({practice:name(profile.practice),industry:name(profile.industry),client:value,action:'select',id:key(value)},snapshot)
 }

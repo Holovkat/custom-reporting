@@ -15,7 +15,7 @@ const save = `mutation Setup($input:CreateCommitOnBranchInput!) {
 }`
 
 // Keep credentials on github.com. Do not echo requests or private API responses in errors.
-export function github(token: string, send = fetch): Store {
+export function github(token: string, send = fetch, access: 'write'|'read' = 'write'): Store {
   if (!token) throw new Error(reconnect)
   async function api(path: string, body?: object) {
     const response = await send('https://api.github.com/' + path, {
@@ -37,7 +37,7 @@ export function github(token: string, send = fetch): Store {
       const repo = info.data?.repository
       if (!repo || repo.nameWithOwner?.toLowerCase() !== repository.toLowerCase()) throw new Error(reconnect)
       if (repo.visibility !== 'PRIVATE') throw new Error('Choose a private repository. Public and internal repositories are not supported.')
-      if (repo.isArchived !== false || !['ADMIN', 'MAINTAIN', 'WRITE'].includes(repo.viewerPermission))
+      if (repo.isArchived !== false || !(access==='read'?['ADMIN','MAINTAIN','WRITE','TRIAGE','READ']:['ADMIN','MAINTAIN','WRITE']).includes(repo.viewerPermission))
         throw new Error(reconnect)
       const branch = repo.defaultBranchRef
       if (!branch?.target?.tree?.oid || !branch.id || !branch.target.oid || !repo.id)
@@ -68,6 +68,7 @@ export function github(token: string, send = fetch): Store {
     },
 
     async commit(snapshot, files, headline = 'Set up reporting workspace') {
+      if(access==='read')throw Error('Read-only report retrieval cannot write.')
       const additions = Object.entries(files).map(([path, text]) => ({
         path, contents: Buffer.from(text).toString('base64'),
       }))

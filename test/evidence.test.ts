@@ -33,7 +33,7 @@ test('approved comparison comes only from verified immediately prior private arc
  assert.equal((await read()).comparison,null)
  const base='clients/north-co/reports/2026-10/',version='v0001',bytes='%PDF-fictional',figures=JSON.stringify(r)
  const files={'report.pdf':sha256(bytes),'figures.json':sha256(figures)}
- const manifest={...source,schema:1,version,status:'approved',files,approval:{decision:'approved',reviewer:'Fictional consultant',pdfHash:files['report.pdf'],reviewHash:files['figures.json']}}
+ const manifest={...source,schema:1,repositoryId:'repo',practice:request.practice,version,status:'approved',files,approval:{decision:'approved',record:'fixture:review',at:'2026-11-01T00:00:00Z',packageHash:'0'.repeat(64),reviewer:'Fictional consultant',pdfHash:files['report.pdf'],reviewHash:files['figures.json']}}
  const m=JSON.stringify(manifest)
  f.add(base+version+'/report.pdf',bytes);f.add(base+version+'/figures.json',figures);f.add(base+version+'/manifest.json',m)
  assert.equal((await read()).comparison,null)
