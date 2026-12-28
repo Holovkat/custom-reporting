@@ -3,16 +3,21 @@ import { basename, join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { parseArgs } from 'node:util'
 import { openStore,readback,storageOptions } from '../../practice-setup/scripts/store-cli.ts'
+import { rejectBundleOutput } from '../../practice-setup/scripts/bundle-store.ts'
+import { exportZip } from './zip.ts'
 import { issue,prepare,retrieve, type Prepare } from './archive.ts'
 import { type Attachment, sha256 } from '../../report-evidence/scripts/evidence.ts'
 
 const stop=(message:string):never=>{throw Error(message)}
 async function main() {
-  const {values,positionals}=parseArgs({allowPositionals:true,options:{pnl:{type:'string'},balance:{type:'string'},output:{type:'string'},...storageOptions}})
+  const {values,positionals}=parseArgs({allowPositionals:true,options:{pnl:{type:'string'},balance:{type:'string'},output:{type:'string'},'zip-out':{type:'string'},...storageOptions}})
   const verified=await readback(values)
-  if(verified)return verified
+  if(verified){if(values['zip-out']!==undefined)stop('--zip-out is only for retrieve.');return verified}
   const [action]=positionals
   if(positionals.length!==1||!['draft','issue-preview','archive','retrieve'].includes(action))stop('Choose draft, issue-preview, archive or retrieve.')
+  if(values['zip-out']!==undefined&&action!=='retrieve')stop('--zip-out is only for retrieve.')
+  rejectBundleOutput(values['bundle-dir'],values.output||tmpdir())
+  if(values['zip-out']!==undefined)rejectBundleOutput(values['bundle-dir'],values['zip-out'])
   const data=JSON.parse(readFileSync(0,'utf8'))
   const runtime=openStore(values,action==='archive'?'write':'read','archive',action==='retrieve'?'read':'write')
   const {store}=runtime
@@ -24,7 +29,8 @@ async function main() {
   }
   if(action==='retrieve'){
     const result=await retrieve(store,data.repository,data.client,data.period,data.version)
-    return {status:'retrieved',file:deliver(result.pdf,'recovered',result.pdfHash),sha256:result.pdfHash,repository:data.repository,revision:result.revision,path:result.path,version:result.manifest.version,
+    const zip=values['zip-out']!==undefined?exportZip(result,values['zip-out']):{}
+    return {status:'retrieved',...zip,file:deliver(result.pdf,'recovered',result.pdfHash),sha256:result.pdfHash,repository:data.repository,revision:result.revision,path:result.path,version:result.manifest.version,
       current:result.current,fileCount:Object.keys(result.files).length+1,netProfit:result.review.figures.netProfit}
   }
   const attach=(kind:'pnl'|'balance'):Attachment=>{

@@ -12,7 +12,7 @@ type Blob=Uint8Array
 const ascii=(s:string)=>Buffer.from(s,'utf8')
 export const json=(v:unknown)=>Buffer.from(JSON.stringify(v,null,2)+'\n')
 const codeRoot=new URL('../../../',import.meta.url)
-const toolPaths={'practice-setup':['github','workspace','setup','connector-store','store-cli'],'report-templates':['attachments','definitions','preview','run','templates'],'report-evidence':['evidence','prior'],'client-report':['pdf'],'report-archive':['archive','run','reproduce']}
+const toolPaths={'practice-setup':['github','workspace','setup','connector-store','store-cli','bundle-store'],'report-templates':['attachments','definitions','preview','run','templates'],'report-evidence':['evidence','prior'],'client-report':['pdf'],'report-archive':['archive','run','reproduce','zip']}
 // Archive only the installed distribution's reusable runtime (not the checkout, credentials, or task files).
 function provenance(){
   const tools:Record<string,Blob>={}
@@ -122,5 +122,5 @@ export async function retrieve(store:Store,repository:string,client:string,perio
     if(!/^[a-zA-Z0-9._/-]+$/.test(path)||path.startsWith('/')||path.split('/').some(p=>!p||p==='.'||p==='..'))throw Error('Unsafe archive file mapping.')
     files[path]=await verifiedFile(snapshot,found.base+path,hash)
   }
-  return {pdf:found.bytes,pdfHash:sha256(found.bytes),files,manifest:found.manifest,review:found.review,revision:snapshot.head,path:found.base+'report.pdf',current:found.cur.version===found.pointer.version}
+  return {pdf:found.bytes,pdfHash:sha256(found.bytes),files,manifest:found.manifest,manifestBytes:found.manifestBytes,review:found.review,revision:snapshot.head,path:found.base+'report.pdf',current:found.cur.version===found.pointer.version}
 }

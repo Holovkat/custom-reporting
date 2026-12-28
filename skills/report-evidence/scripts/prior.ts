@@ -14,13 +14,14 @@ export async function readCurrent(snap:Snapshot,root:string,sel:Omit<Selection,'
   const cur=version && version!==pointer.version ? {version,manifestHash:pointer.history?.[version]??''}:pointer
   if(!/^v[0-9]{4,8}$/.test(cur.version))throw Error('Invalid stored version pointer.')
   const base=dir+'/'+cur.version+'/'
-  const m=JSON.parse(Buffer.from(await verifiedFile(snap,base+'manifest.json',cur.manifestHash)).toString()) as ArchiveManifest
+  const manifestBytes=await verifiedFile(snap,base+'manifest.json',cur.manifestHash)
+  const m=JSON.parse(Buffer.from(manifestBytes).toString()) as ArchiveManifest
   if(m.schema!==1||m.repositoryId!==snap.repositoryId||m.practice!==JSON.parse(snap.profile??'null')?.practice||m.status!=='approved'||m.client!==sel.client||m.period!==sel.period||(sel.currency!==undefined&&m.currency!==sel.currency)||cur.version!==m.version||
     !m.approval?.reviewer?.trim()||!m.approval.record?.trim()||!Number.isFinite(Date.parse(m.approval.at))||!/^[a-f0-9]{64}$/.test(m.approval.packageHash)||m.approval.decision!=='approved'||m.approval.pdfHash!==m.files['report.pdf']||m.approval.reviewHash!==m.files['figures.json'])throw Error('Archive identity or explicit approval does not match the selected report.')
   const bytes=await verifiedFile(snap,base+'report.pdf',m.files['report.pdf'])
   const review=JSON.parse(Buffer.from(await verifiedFile(snap,base+'figures.json',m.files['figures.json'])).toString()) as Review
   if(review.client!==sel.client||review.period!==sel.period||review.currency!==m.currency||review.eligible!==true||review.gaps.length!==0)throw Error('Stored evidence is not an approved comparable report.')
-  return {cur,pointer,base,manifest:m,bytes,review}
+  return {cur,pointer,base,manifest:m,manifestBytes,bytes,review}
 }
 export async function approvedPrior(selection:Selection,history:History):Promise<Prior|null>{
   const {root,request,snapshot}=await selectClient(history.workspace,history.store)

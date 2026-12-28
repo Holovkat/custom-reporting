@@ -1,15 +1,20 @@
 import { readFileSync, writeFileSync } from 'node:fs'
+import { bundleStore } from './bundle-store.ts'
 import { github } from './github.ts'
 import { connectorStore, verifyConnectorPlanBase, verifyConnectorReadback, type Access, type Operation } from './connector-store.ts'
 
 export const storageOptions={
-  snapshot:{type:'string'},'plan-out':{type:'string'},'verify-readback':{type:'string'},
+  'bundle-dir':{type:'string'},snapshot:{type:'string'},'plan-out':{type:'string'},'verify-readback':{type:'string'},
   plan:{type:'string'},'plan-hash':{type:'string'},'check-plan':{type:'boolean'},
 } as const
-export type StorageFlags={snapshot?:string;'plan-out'?:string;'verify-readback'?:string;plan?:string;'plan-hash'?:string;'check-plan'?:boolean}
+export type StorageFlags={'bundle-dir'?:string;snapshot?:string;'plan-out'?:string;'verify-readback'?:string;plan?:string;'plan-hash'?:string;'check-plan'?:boolean}
 const readJSON=(p:string):unknown=>JSON.parse(readFileSync(p,'utf8'))
 
 export function openStore(flags:StorageFlags,access:Access,operation?:Operation,legacyAccess=access){
+  if(flags['bundle-dir']!==undefined){
+    checkBundleFlags(flags)
+    return {store:bundleStore(flags['bundle-dir'],access,operation),pending:()=>undefined}
+  }
   if(flags['check-plan']||flags['verify-readback']!==undefined||flags.plan!==undefined||flags['plan-hash']!==undefined)throw Error('Use --verify-readback with --plan and the pinned --plan-hash, separately from the reporting action.')
   if(flags.snapshot===undefined){
     if(flags['plan-out']!==undefined)throw Error('--plan-out requires --snapshot.')
@@ -28,8 +33,14 @@ export function openStore(flags:StorageFlags,access:Access,operation?:Operation,
   }}
 }
 
+function checkBundleFlags(flags:StorageFlags){
+  if(flags['bundle-dir']!==undefined&&['snapshot','plan-out','verify-readback','plan','plan-hash','check-plan'].some(k=>flags[k as keyof StorageFlags]!==undefined))
+    throw Error('BundleStore cannot be combined with GitHub snapshot, plan or readback flags.')
+}
+
 // Common readback entry point for every CLI. Does not read stdin or use credentials.
 export async function readback(flags:StorageFlags){
+  checkBundleFlags(flags)
   if(flags['check-plan']){
     if(!flags.snapshot||flags['verify-readback']!==undefined||flags['plan-out']!==undefined||!flags.plan||!flags['plan-hash'])
       throw Error('Plan preflight requires --check-plan, --snapshot, --plan and independently retained --plan-hash only.')

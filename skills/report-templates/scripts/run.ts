@@ -2,6 +2,7 @@ import { withAttachments } from './attachments.ts'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import { openStore,readback,storageOptions } from '../../practice-setup/scripts/store-cli.ts'
+import { rejectBundleOutput } from '../../practice-setup/scripts/bundle-store.ts'
 import { template } from './templates.ts'
 
 try {
@@ -11,6 +12,7 @@ try {
   if(verified)console.log(JSON.stringify(verified))
   else{
   const {output}=values
+  if(output)rejectBundleOutput(values['bundle-dir'],output)
   const input = await withAttachments(JSON.parse(readFileSync(0, 'utf8')), args)
   if(output && input.approve!==undefined)throw Error('Use --output for a proposal; approve the identical proposal without writing another preview.')
   const runtime=openStore(values,input.approve!==undefined&&input.scope!=='report'?'write':'read','template','write')
