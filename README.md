@@ -7,7 +7,7 @@
 
    > Read and follow https://github.com/Holovkat/custom-reporting/blob/main/skills/monthly-review/SKILL.md to set up my practice with private cloud storage and walk me through my first monthly report by email.
 
-3. Follow your Dot's questions about practice, client, currency and branding. Send the fictional P&L and balance sheet test files it gives you **from your ChatGPT sign-in email or verified additional address, to your own Dot's email**. Open the DRAFT PDF it replies with; approve a report only after you have reviewed the exact issue copy. Keep the ZIP backup it delivers via private Dot chat.
+3. Follow your Dot's questions about practice, client, currency and branding. Send the fictional P&L and balance sheet test files it gives you **from your ChatGPT sign-in email to your own Dot's email**. Use an additional address only if your account offers that setting and the address is verified. Open the DRAFT PDF it replies with; approve a report only after you have reviewed the exact issue copy. Keep the ZIP backup it delivers via private Dot chat.
 
 **No GitHub account, token, terminal or personal computer is needed for this workflow.** Your Dot fetches the reporting release and runs it on its own private persistent cloud computer. Email availability, skill installation and the test round-trip must be verified on your account; your Dot will identify any unavailable capability rather than claim a successful setup.
 
