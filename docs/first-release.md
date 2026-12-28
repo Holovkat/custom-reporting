@@ -1,6 +1,6 @@
 # First-release workflow
 
-**Give the consultant one sentence:** “Use Custom Reporting from https://github.com/Holovkat/custom-reporting to set up my practice and walk me through my first monthly report.”
+**Give the consultant the [README quick install](../README.md#start-here--email-reporting-in-your-own-dot).** It contains their short instruction, email setup and test steps; the linked [Monthly review skill](../skills/monthly-review/SKILL.md) contains the agent-only onboarding procedure.
 
 The entry skill, [Monthly review](../skills/monthly-review/SKILL.md), does the rest: establish the practice and client, collect the real attachments, show a linked PDF, request the exact-version approval, archive privately and retrieve unchanged. It asks only for missing information. No terminal command, token, copied instructions, or connected personal computer is part of the consultant workflow. The link names the intended distribution; it does **not** imply that unpublished local changes are available there.
 
