@@ -1,0 +1,5 @@
+This package is a guide to the public Holovkat/custom-reporting release. The sources cited here are public distribution material, not client records.
+
+• Two fictional demonstration workbooks are reproduced exactly as published by Holovkat/custom-reporting, at da9b21b374d9c1933f19dfd893a5c3029f6cdcc6. The source repository’s full file tree at that revision has no general LICENSE, COPYING or NOTICE file, and its package.json declares no license. This guide does not grant a new license to that project's code or samples. Use is limited here to the owner's requested guide and fictional demonstration.
+• The illustration set was generated specifically for this guide; the scenes illustrate the steps and do not depict the real email setup screen or a real customer. Finished reporting imagery is from the fictional test and is labelled as such.
+• DM Sans Regular and Bold: Copyright 2014 The DM Sans Project Authors; SIL Open Font License 1.1. See source/fonts/OFL.txt (site: assets/OFL.txt).

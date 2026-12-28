@@ -1,0 +1,175 @@
+{
+  "product": "Custom Reporting Email Field Guide",
+  "upstreamRevision": "da9b21b374d9c1933f19dfd893a5c3029f6cdcc6",
+  "units": "bytes",
+  "source": {
+    "NOTICE.txt": {
+      "sha256": "5e736f6a993ed94448d88f0c02b8dc512489f0fff370389844942b90f7e24462",
+      "bytes": 1002
+    },
+    "README.md": {
+      "sha256": "b9a223d0f81f03ce523536380f618e4eaae830d6ebf764a53faa0769f4fd4708",
+      "bytes": 4304
+    },
+    "art/hero.png": {
+      "sha256": "e1f29187e40920ea0dbdb7d8d941a354f5ff2ca0e7424bd38ff27865b54238ad",
+      "bytes": 1968516
+    },
+    "art/step1.png": {
+      "sha256": "01567fe71c707d907b34c6d48f2efb21b31fb61209521fbcdfa7244528ea5fb0",
+      "bytes": 1914338
+    },
+    "art/step2.png": {
+      "sha256": "ec5c6e3f742112d88e46fd2318709eca2a9236978752d0aca8973f9f09f51ac9",
+      "bytes": 1812995
+    },
+    "art/step3.png": {
+      "sha256": "490e114df5a56ab59c0d146bf33db7cdcdf501c0135df1084a389e98b9a46b27",
+      "bytes": 1973200
+    },
+    "art/step4.png": {
+      "sha256": "311d31d832e4dc2a69009125024fc968ddaf16d88e41ebc9915f435ec921bad5",
+      "bytes": 1932140
+    },
+    "build.py": {
+      "sha256": "b14a298360d7e3ea845ed68604d14424b1ebfd4c1c8b7afdea564f6f9d336d0b",
+      "bytes": 15240
+    },
+    "check.py": {
+      "sha256": "bc5eada2339067a48244065ed154ee980f433ce1e325f038439ea4e1780b8d19",
+      "bytes": 7858
+    },
+    "package.json": {
+      "sha256": "8c259952bb51998712576fee9103071c28a8aa7111512cfc2570fa802a1ef50c",
+      "bytes": 134
+    },
+    "package.py": {
+      "sha256": "ffd89de09c069a0ada0c0c651d6526e3a89d4ccbfaceccc608d518ae4121c8b9",
+      "bytes": 1835
+    },
+    "preview.mjs": {
+      "sha256": "5bdeb9d77bf4b8423dab0ae8f929cd2bfc8d3ba5a668bb49dbe223e4572deeea",
+      "bytes": 1415
+    },
+    "source/example-overview.png": {
+      "sha256": "a89d4651677c78e6be86e2a91d7b6210a62be2945d96211ce18dbb6d0e021b9f",
+      "bytes": 177601
+    },
+    "source/fonts/DMSans_400Regular.ttf": {
+      "sha256": "20ccb90498d8ca511bb0be31a74eccd5f29fbe1161852ef72781b703929e98ec",
+      "bytes": 56344
+    },
+    "source/fonts/DMSans_700Bold.ttf": {
+      "sha256": "3764a2ce62fa95596c3315c1a0ca379e7cf827ed397c97fc036925b9b20b74dc",
+      "bytes": 56268
+    },
+    "source/fonts/OFL.txt": {
+      "sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1",
+      "bytes": 4482
+    },
+    "source/guide.css": {
+      "sha256": "20f5f8ca1dff62947daac2ed66eb828cb24c04e9ee4350d94545640da4a0e6ab",
+      "bytes": 8743
+    },
+    "source/guide.js": {
+      "sha256": "c771cdcf46a96c2591a081f5f4cfe95817b657e1f324fb918d2b217eb89ff37a",
+      "bytes": 1006
+    },
+    "source/guide.json": {
+      "sha256": "3cca99e9d2f0b95bef6ce27ca16ab4cc721405838d84328f32aaa2283f5cd156",
+      "bytes": 4742
+    },
+    "source/provenance.json": {
+      "sha256": "677fe9608f4a71630405ad170c0ba4a1a906bfa0528db81da3ade1f6090f692f",
+      "bytes": 2971
+    },
+    "source/samples/email-uat-balance-2026-11.xlsx": {
+      "sha256": "f59935557eb67e0f301e44a3b5ada33289ed9ef2a365c597612e80b089f97d7b",
+      "bytes": 3830
+    },
+    "source/samples/email-uat-pnl-2026-11-replacement.xlsx": {
+      "sha256": "4816657ef45f856606306035e39e452bb53e45f4b1507f0172f7f394a9ce4cce",
+      "bytes": 3811
+    }
+  },
+  "static": {
+    "assets/DMSans_400Regular.ttf": {
+      "sha256": "20ccb90498d8ca511bb0be31a74eccd5f29fbe1161852ef72781b703929e98ec",
+      "bytes": 56344
+    },
+    "assets/DMSans_700Bold.ttf": {
+      "sha256": "3764a2ce62fa95596c3315c1a0ca379e7cf827ed397c97fc036925b9b20b74dc",
+      "bytes": 56268
+    },
+    "assets/OFL.txt": {
+      "sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1",
+      "bytes": 4482
+    },
+    "assets/example-overview.png": {
+      "sha256": "a89d4651677c78e6be86e2a91d7b6210a62be2945d96211ce18dbb6d0e021b9f",
+      "bytes": 177601
+    },
+    "assets/guide.css": {
+      "sha256": "e2dd1de96a2556bc4893fd68c6c01db574e379bf93b56104e86c61bda06ee89b",
+      "bytes": 8763
+    },
+    "assets/guide.js": {
+      "sha256": "c771cdcf46a96c2591a081f5f4cfe95817b657e1f324fb918d2b217eb89ff37a",
+      "bytes": 1006
+    },
+    "assets/hero.webp": {
+      "sha256": "089e236b20c61815d4ee1ea51292aec0e07731b45018bd6b23f2ba4ce31d9e8a",
+      "bytes": 77370
+    },
+    "assets/step1.webp": {
+      "sha256": "f5de753eae6b2cfc108afb3e3315ac68f49f506aa44f6d1e05101df1622ab91f",
+      "bytes": 73968
+    },
+    "assets/step2.webp": {
+      "sha256": "123fd22f401a896e47222bdd56ba25d31887a6c67d7dee15219159ee25c25cf4",
+      "bytes": 59192
+    },
+    "assets/step3.webp": {
+      "sha256": "77f1a5dd7e1ce6f1b5042c833ac7975841c4709b2298a1a7c5d4b361978f4e02",
+      "bytes": 87970
+    },
+    "assets/step4.webp": {
+      "sha256": "dec0398b123ce8e18345f0ed6a493c367d27bf38086044d9d128843771a73e23",
+      "bytes": 79702
+    },
+    "downloads/Custom-Reporting-Email-Guide.pdf": {
+      "sha256": "af556e2d4d3ba54bde6f5bee5ec8a4c6e6ee7ccd608d0e365f38e6916265e2c9",
+      "bytes": 1013550
+    },
+    "downloads/email-uat-balance-2026-11.xlsx": {
+      "sha256": "f59935557eb67e0f301e44a3b5ada33289ed9ef2a365c597612e80b089f97d7b",
+      "bytes": 3830
+    },
+    "downloads/email-uat-pnl-2026-11-replacement.xlsx": {
+      "sha256": "4816657ef45f856606306035e39e452bb53e45f4b1507f0172f7f394a9ce4cce",
+      "bytes": 3811
+    },
+    "index.html": {
+      "sha256": "5549eb6448589ae23404f4fe711068636a0eab255e00a5ecd6c186bb73c362e4",
+      "bytes": 9802
+    }
+  },
+  "deliverables": {
+    "Custom-Reporting-Email-Guide.html": {
+      "sha256": "b9ca8b402071957bf5174d47b1f33bb78bf4cf1edcd201d8c4b37d94cc6277a5",
+      "bytes": 2509238
+    },
+    "Custom-Reporting-Email-Guide.pdf": {
+      "sha256": "af556e2d4d3ba54bde6f5bee5ec8a4c6e6ee7ccd608d0e365f38e6916265e2c9",
+      "bytes": 1013550
+    },
+    "Custom-Reporting-Guide-Site.zip": {
+      "sha256": "02006d6006c0099b3c5bedb61e473b129c3c9dd16b7631b2dc848aba61e84fb1",
+      "bytes": 1450246
+    },
+    "Custom-Reporting-Guide-Source.zip": {
+      "sha256": "3161263aee2c8ca87749ce9ad1741680cff351f6aca64ad7adceebe1808052e4",
+      "bytes": 9113349
+    }
+  }
+}

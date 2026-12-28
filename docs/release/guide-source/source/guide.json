@@ -1,0 +1,94 @@
+{
+  "edition": "01",
+  "title": "Reporting, made simple.",
+  "dek": "Set up once. Email your exports. Review your report.",
+  "intro": "Turn two spreadsheets into a monthly PDF with your own ChatGPT Dot. Try it first with the fictional files in this guide.",
+  "label": "Custom Reporting",
+  "eyebrow": "THE EMAIL FIELD GUIDE",
+  "needs": "You’ll need your own Dot with email and cloud computer access. No GitHub account or terminal needed.",
+  "skill": "https://github.com/Holovkat/custom-reporting/blob/main/skills/monthly-review/SKILL.md",
+  "help": "https://help.openai.com/en/articles/20001732",
+  "readme": "https://github.com/Holovkat/custom-reporting/blob/main/README.md",
+  "base": "https://raw.githubusercontent.com/Holovkat/custom-reporting/da9b21b374d9c1933f19dfd893a5c3029f6cdcc6/docs/release/samples/",
+  "sourceRevision": "da9b21b374d9c1933f19dfd893a5c3029f6cdcc6",
+  "footer": "Private by default. GitHub optional.",
+  "heroAlt": "Lavender, cream and pink Dot companions gather around a laptop in a sunlit studio.",
+  "steps": [
+    {
+      "id": "email",
+      "number": "01",
+      "tag": "IN YOUR DOT CHAT",
+      "title": "Set up your Dot email.",
+      "summary": "Open your own Dot in ChatGPT and ask for its email address.",
+      "prompt": "Set up your email address so I can email you tasks.",
+      "copy": "Copy email setup request",
+      "note": "Confirm the address your Dot offers. If email isn’t available on your account, pause here.",
+      "secondary": "On desktop, if shown: Profile → Customize → Contact info → Email → Set up.",
+      "alt": "A lavender Dot beside a silver phone in a soft-lit studio."
+    },
+    {
+      "id": "guide",
+      "number": "02",
+      "tag": "ONE-TIME SETUP",
+      "title": "Give Dot the guide.",
+      "summary": "Paste this instruction into your Dot chat. Dot will ask for your practice, client, currency and branding.",
+      "prompt": "Read and follow https://github.com/Holovkat/custom-reporting/blob/main/skills/monthly-review/SKILL.md to set up my practice with private cloud storage and walk me through my first monthly report by email.",
+      "copy": "Copy setup instruction",
+      "note": "Your Dot runs the setup on its cloud computer. You don’t need to install software on your phone or laptop.",
+      "alt": "A cream Dot studies a laptop beside a translucent lavender link."
+    },
+    {
+      "id": "exports",
+      "number": "03",
+      "tag": "FROM YOUR EMAIL",
+      "title": "Email both exports.",
+      "summary": "Download both fictional November workbooks unchanged. Attach them to one email to your own Dot, with this request:",
+      "prompt": "Prepare a DRAFT November 2026 report for Fictional Kite Workshop, AUD, using these attachments.",
+      "copy": "Copy sample email",
+      "note": "Send from your ChatGPT sign-in email, or another address only if your account supports it and you’ve verified it.",
+      "alt": "A hand holds a phone showing an envelope and two attachment symbols, with two Dot companions nearby."
+    },
+    {
+      "id": "review",
+      "number": "04",
+      "tag": "IN YOUR INBOX",
+      "title": "Review your draft.",
+      "summary": "Open the DRAFT PDF in Dot’s reply. Check the client, month, figures and both statements. Need a change? Reply with the correction.",
+      "note": "When you’re ready, ask Dot for the issue copy. Review and approve that exact version before it’s issued.",
+      "secondary": "Save the backup ZIP from your private Dot chat. It is not sent by email.",
+      "alt": "Two Dot companions sit by a laptop and report paper on a studio desk.",
+      "integrity": "If a file’s hash differs, send the exact original via private Dot chat. Don’t issue or archive until it matches."
+    }
+  ],
+  "sampleClient": "Fictional Kite Workshop",
+  "sampleDate": "November 2026",
+  "sampleCurrency": "AUD",
+  "sampleCaption": "Actual draft overview from the fictional example. Figures are in Australian dollars.",
+  "metrics": [
+    [
+      "Net profit",
+      "A$4,000"
+    ],
+    [
+      "Net margin",
+      "32%"
+    ],
+    [
+      "Total assets",
+      "A$20,000"
+    ]
+  ],
+  "samples": [
+    {
+      "label": "Profit & loss",
+      "file": "email-uat-pnl-2026-11-replacement.xlsx",
+      "sha256": "4816657ef45f856606306035e39e452bb53e45f4b1507f0172f7f394a9ce4cce"
+    },
+    {
+      "label": "Balance sheet",
+      "file": "email-uat-balance-2026-11.xlsx",
+      "sha256": "f59935557eb67e0f301e44a3b5ada33289ed9ef2a365c597612e80b089f97d7b"
+    }
+  ],
+  "fork": "Want your own copy of the code? Fork the public project. For GitHub-backed reporting, use a separate private practice repository. Never put client exports, templates or reports into the public code fork."
+}

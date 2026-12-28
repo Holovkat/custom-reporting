@@ -2,18 +2,20 @@
 
 ## Start here — email reporting in your own Dot
 
-**[PDF release guide](docs/release/Custom-Reporting-Email-Setup.pdf)** · [Interactive HTML (download and open)](docs/release/Custom-Reporting-Email-Setup.html) · [PowerPoint walkthrough](docs/release/Custom-Reporting-Email-Setup.pptx)
+**[Open the interactive setup guide](https://custom-reporting-guide.vercel.app/)** · [Download the current PDF](https://custom-reporting-guide.vercel.app/downloads/Custom-Reporting-Email-Guide.pdf) · [PDF on GitHub](docs/release/Custom-Reporting-Email-Setup.pdf) · [Offline HTML (download and open)](docs/release/Custom-Reporting-Email-Setup.html)
 
 1. Open or create **your own Dot** in ChatGPT. Ask it “Set up your email address so I can email you tasks”. Confirm the address it offers if email is available on your account. On desktop, you may also find **Profile → Customize → Contact info → Email → Set up**. [Dot email help](https://help.openai.com/en/articles/20001732).
 2. In your Dot chat, paste this one instruction:
 
    > Read and follow https://github.com/Holovkat/custom-reporting/blob/main/skills/monthly-review/SKILL.md to set up my practice with private cloud storage and walk me through my first monthly report by email.
 
-3. Follow your Dot's questions about practice, client, currency and branding. Send the fictional P&L and balance sheet test files it gives you **from your ChatGPT sign-in email to your own Dot's email**. Use an additional address only if your account offers that setting and the address is verified. Open the DRAFT PDF it replies with; approve a report only after you have reviewed the exact issue copy. Keep the ZIP backup it delivers via private Dot chat.
+3. Follow your Dot's questions about practice, client, currency and branding. Send the fictional P&L and balance sheet test files it gives you **from your ChatGPT sign-in email to your own Dot's email**. Use an additional address only if your account offers that setting and the address is verified. Open the DRAFT PDF it replies with; approve a report only after you have reviewed the exact issue copy. If an original file’s hash differs, send the unchanged original via private Dot chat; resolve the mismatch before issue or archive. Keep the ZIP backup it delivers via private Dot chat.
 
-**Fictional test exports (November 2026, Fictional Kite Workshop, AUD):** [Profit & loss workbook](docs/release/samples/email-uat-pnl-2026-11-replacement.xlsx) · [Balance sheet workbook](docs/release/samples/email-uat-balance-2026-11.xlsx). Download both files unchanged for a first test.
+**Fictional test exports (November 2026, Fictional Kite Workshop, AUD):** [Profit & loss workbook](docs/release/samples/email-uat-pnl-2026-11-replacement.xlsx) · [Balance sheet workbook](docs/release/samples/email-uat-balance-2026-11.xlsx). Download both files unchanged for a first test. In your email, ask: “Prepare a DRAFT November 2026 report for Fictional Kite Workshop, AUD, using these attachments.”
 
 **No GitHub account, token, terminal or personal computer is needed for this workflow.** Your Dot fetches the reporting release and runs it on its own private persistent cloud computer. Email availability, skill installation and the test round-trip must be verified on your account; your Dot will identify any unavailable capability rather than claim a successful setup.
+
+For offline viewing, the original GitHub PDF and HTML file names above now contain the current illustrated guide. [Legacy PowerPoint (earlier nine-slide visual edition)](docs/release/Custom-Reporting-Email-Setup.pptx). [Reproducible guide source](docs/release/guide-source/README.md).
 
 ## Optional — use GitHub instead
 

@@ -1,0 +1,60 @@
+{
+  "publicRepository": "Holovkat/custom-reporting",
+  "revision": "da9b21b374d9c1933f19dfd893a5c3029f6cdcc6",
+  "readme": {
+    "url": "https://github.com/Holovkat/custom-reporting/blob/da9b21b374d9c1933f19dfd893a5c3029f6cdcc6/README.md",
+    "sha256": "4a7aef58e8069c125a1750f614ed239170c4e96400aca7f6ae2b2351b12ca34a"
+  },
+  "skill": {
+    "url": "https://github.com/Holovkat/custom-reporting/blob/da9b21b374d9c1933f19dfd893a5c3029f6cdcc6/skills/monthly-review/SKILL.md",
+    "sha256": "a16aa07aa9e1e1f4420f191e803f76c4d640d5c42a3a4b1430b4160695a895ae"
+  },
+  "samples": [
+    {
+      "url": "https://raw.githubusercontent.com/Holovkat/custom-reporting/da9b21b374d9c1933f19dfd893a5c3029f6cdcc6/docs/release/samples/email-uat-pnl-2026-11-replacement.xlsx",
+      "sha256": "4816657ef45f856606306035e39e452bb53e45f4b1507f0172f7f394a9ce4cce",
+      "bytes": 3811
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Holovkat/custom-reporting/da9b21b374d9c1933f19dfd893a5c3029f6cdcc6/docs/release/samples/email-uat-balance-2026-11.xlsx",
+      "sha256": "f59935557eb67e0f301e44a3b5ada33289ed9ef2a365c597612e80b089f97d7b",
+      "bytes": 3830
+    }
+  ],
+  "sampleImage": {
+    "description": "Actual first page of the fictional November 2026 Fictional Kite Workshop DRAFT, no personal or client records.",
+    "sha256": "a89d4651677c78e6be86e2a91d7b6210a62be2945d96211ce18dbb6d0e021b9f"
+  },
+  "sceneSource": {
+    "description": "ImageGen model; five separately generated, text-free photographic/3D illustrations",
+    "files": [
+      {
+        "name": "hero.png",
+        "alt": "Lavender, cream and blush plush Dot companions around a silver laptop on a bright porcelain-white desk.",
+        "sha256": "e1f29187e40920ea0dbdb7d8d941a354f5ff2ca0e7424bd38ff27865b54238ad"
+      },
+      {
+        "name": "step1.png",
+        "alt": "Lavender Dot companion beside an upright silver smartphone.",
+        "sha256": "01567fe71c707d907b34c6d48f2efb21b31fb61209521fbcdfa7244528ea5fb0"
+      },
+      {
+        "name": "step2.png",
+        "alt": "Cream Dot companion with silver laptop, interlocking lavender glass links and a closed folder with a lock motif.",
+        "sha256": "ec5c6e3f742112d88e46fd2318709eca2a9236978752d0aca8973f9f09f51ac9"
+      },
+      {
+        "name": "step3.png",
+        "alt": "A hand holding a phone displaying illustrative envelope and two workbook attachment icons beside lavender and cream Dots.",
+        "sha256": "490e114df5a56ab59c0d146bf33db7cdcdf501c0135df1084a389e98b9a46b27"
+      },
+      {
+        "name": "step4.png",
+        "alt": "Lavender and cream Dot companions beside a silver laptop and blank paper, ready for review.",
+        "sha256": "311d31d832e4dc2a69009125024fc968ddaf16d88e41ebc9915f435ec921bad5"
+      }
+    ]
+  },
+  "fonts": "DM Sans (SIL OFL 1.1); see fonts/OFL.txt.",
+  "upstreamLicense": "The checked source tree has no general license or copyright grant; explicit sample use for this guide only."
+}

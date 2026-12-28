@@ -1,0 +1,8 @@
+{
+  "name": "custom-reporting-email-guide",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node preview.mjs"
+  }
+}
